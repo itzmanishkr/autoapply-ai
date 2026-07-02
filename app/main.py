@@ -7,8 +7,8 @@ from app.core.enums import ProviderType
 from app.core.plugin_loader import PluginLoader
 from app.api.v1.router import api_router
 
-from app.infrastructure.providers.ai.openai_provider import OpenAIProvider
-from app.infrastructure.providers.ai.gemini_provider import GeminiProvider
+# from app.infrastructure.providers.ai.openai_provider import OpenAIProvider
+# from app.infrastructure.providers.ai.gemini_provider import GeminiProvider
 
 
 
@@ -40,7 +40,10 @@ async def startup():
     logger.info(settings.APP_NAME)
     logger.info("Version: %s", settings.APP_VERSION)
 
+    # PluginLoader.load()
+    logger.info("Calling PluginLoader...")
     PluginLoader.load()
+    logger.info("PluginLoader finished.")
 
     logger.info("=" * 50)
 
